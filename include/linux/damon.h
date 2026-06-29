@@ -1137,6 +1137,11 @@ int damon_set_region_system_rams_default(struct damon_target *t,
 #define kzalloc_objs(P, COUNT, ...) \
 	        __alloc_objs(kzalloc, default_gfp(__VA_ARGS__), typeof(P), COUNT)
 
+#define kvmalloc_obj(P, ...) \
+	        __alloc_objs(kvmalloc, default_gfp(__VA_ARGS__), typeof(P), 1)
+#define kvmalloc_objs(P, COUNT, ...) \
+	        __alloc_objs(kvmalloc, default_gfp(__VA_ARGS__), typeof(P), COUNT)
+
 #endif	/* CONFIG_DAMON */
 
 #endif	/* _DAMON_H */
